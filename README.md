@@ -76,3 +76,7 @@ Vehicle page red bar reads "TXT us about this [model]".
 ## v1.7.2
 
 Panel subtitle reads "Get real answers from a real person fast".
+
+## stevens-font.js (font-1.0.0)
+
+Separate script: Nissan's font and larger small text for stevensauto.com. Remove the script to undo. Not installed as of 2026-12-04.
