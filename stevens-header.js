@@ -3,7 +3,7 @@
 (function () {
   if (window.__saHeader) return;
   window.__saHeader = true;
-  var LOGO = 'https://cdn.jsdelivr.net/gh/psdwizard/txtstevens-widget@9668714/img/ford-lincoln-header.png';
+  var LOGO = 'https://cdn.jsdelivr.net/gh/psdwizard/txtstevens-widget@b713840/img/ford-lincoln.png';
   function swap() {
     var badges = document.querySelectorAll('a[class*="CustomNavBadge"]');
     for (var i = 0; i < badges.length; i++) {
@@ -16,6 +16,8 @@
       }
       if (img.getAttribute('src') !== LOGO) img.setAttribute('src', LOGO);
       if (img.alt !== 'Ford and Lincoln') img.alt = 'Ford and Lincoln';
+      /* 165px is the widest that keeps the full menu on a 1440px screen */
+      if (img.style.width !== '165px') { img.style.width = '165px'; img.style.objectFit = 'contain'; }
       if (a.getAttribute('href') !== '/inventory') a.setAttribute('href', '/inventory');
       if (!a.getAttribute('data-sa-logo')) {
         a.setAttribute('data-sa-logo', '1');
