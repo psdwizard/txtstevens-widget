@@ -77,6 +77,10 @@ Vehicle page red bar reads "TXT us about this [model]".
 
 Panel subtitle reads "Get real answers from a real person fast".
 
+## v1.8.0
+
+On phones and tablets (touch screens, or 768px wide or narrower), tapping the pill or the teaser opens Messages right away with the pre-filled text, instead of the panel. Computers still get the panel. New dataLayer actions: `pill_sms`, `teaser_sms`.
+
 ## stevens-font.js (font-1.0.0)
 
 Separate script: Nissan's font and larger small text for stevensauto.com. Remove the script to undo. Not installed as of 2026-12-04.

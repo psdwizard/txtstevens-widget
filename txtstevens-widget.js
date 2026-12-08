@@ -1,4 +1,4 @@
-/* TxtStevens SMS chat widget for stevensauto.com, v1.7.2. Self-contained: injects its own styles. */
+/* TxtStevens SMS chat widget for stevensauto.com, v1.8.0. Self-contained: injects its own styles. */
 (function(){
   if(document.getElementById('sa-txt'))return;
   var css=document.createElement('style');
@@ -149,7 +149,19 @@
     }
     setClass();
   }
+  /* Phones and tablets skip the panel and open Messages right away (Nate, 2026-12-08). Computers keep the panel. */
+  function isPhone(){return !!(window.matchMedia&&window.matchMedia('(pointer:coarse),(max-width:768px)').matches);}
+  function textNow(e,action){
+    if(e&&e.preventDefault)e.preventDefault();
+    var to=refresh();
+    teasing=false;
+    store('saTxtUsed','1');
+    setClass();
+    track(action);
+    window.location.href=to;
+  }
   pill.onclick=function(e){
+    if(isPhone())return textNow(e,'pill_sms');
     if(e&&e.preventDefault)e.preventDefault();
     if(!isOpen)track('pill_open');
     setOpen(!isOpen);
@@ -174,7 +186,7 @@
     track('teaser_show');
     setClass();
   }
-  teaseGo.onclick=function(){track('teaser_click');setOpen(true);};
+  teaseGo.onclick=function(e){if(isPhone())return textNow(e,'teaser_sms');track('teaser_click');setOpen(true);};
   root.querySelector('.sa-txt-tease-x').onclick=function(){teasing=false;store('saTxtOff','1');track('teaser_close');setClass();};
   function onScroll(){
     if(new Date().getTime()-armedAt<1500)return;
