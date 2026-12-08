@@ -84,3 +84,8 @@ On phones and tablets (touch screens, or 768px wide or narrower), tapping the pi
 ## stevens-font.js (font-1.0.0)
 
 Separate script: Nissan's font and larger small text for stevensauto.com. Remove the script to undo. Not installed as of 2026-12-04.
+
+## v1.9.0 (2026-12-08)
+- Computers: the red Text Us button hides whenever Ride Motive's "BDC.AI Chat" script is on the page (`body:has(bdcai-chat)`), so the BDC.AI chat shows instead. If that script is off or fails, Text Us comes back by itself.
+- Phones and tablets: the BDC.AI chat is hidden; Text Us still opens Messages directly.
+- Rollback: point "Text Stevens Widget" back at `@v1.8.0`.

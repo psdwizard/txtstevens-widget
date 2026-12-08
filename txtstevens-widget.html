@@ -48,7 +48,7 @@
 #sa-txt .sa-txt-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 16px;border-radius:999px;background:#fff;color:#d50032;font-size:21px;font-weight:700;text-decoration:none}
 #sa-txt .sa-txt-go:hover{background:#f6f6f6}
 #sa-txt .sa-txt-go svg{width:26px;height:26px;flex:0 0 auto}
-@media (pointer:coarse),(max-width:768px){@media(max-width:480px){#sa-txt .sa-txt-av{width:54px;height:54px;font-size:20px}#sa-txt .sa-txt-name{font-size:21px}#sa-txt{right:12px;bottom:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px))}#sa-txt .sa-txt-pill{height:52px;gap:12px;padding:0 22px 0 18px;font-size:18px}#sa-txt .sa-txt-ico{width:26px;height:26px}#sa-txt .sa-txt-div{height:26px}}
+@media not all and (pointer:coarse){@media (min-width:769px){body:has(bdcai-chat) #sa-txt{display:none!important}}}@media (pointer:coarse),(max-width:768px){bdcai-chat{display:none!important}}@media (pointer:coarse),(max-width:768px){@media(max-width:480px){#sa-txt .sa-txt-av{width:54px;height:54px;font-size:20px}#sa-txt .sa-txt-name{font-size:21px}#sa-txt{right:12px;bottom:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px))}#sa-txt .sa-txt-pill{height:52px;gap:12px;padding:0 22px 0 18px;font-size:18px}#sa-txt .sa-txt-ico{width:26px;height:26px}#sa-txt .sa-txt-div{height:26px}}
 @media(max-width:768px){#sa-txt .sa-txt-full{display:none}#sa-txt .sa-txt-short{display:inline}}
 </style>
 <script>
