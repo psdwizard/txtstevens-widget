@@ -89,3 +89,11 @@ Separate script: Nissan's font and larger small text for stevensauto.com. Remove
 - Computers: the red Text Us button hides whenever Ride Motive's "BDC.AI Chat" script is on the page (`body:has(bdcai-chat)`), so the BDC.AI chat shows instead. If that script is off or fails, Text Us comes back by itself.
 - Phones and tablets: the BDC.AI chat is hidden; Text Us still opens Messages directly.
 - Rollback: point "Text Stevens Widget" back at `@v1.8.0`.
+
+## stevens-chat-loader.js (chat-1.0.0)
+
+Separate script that picks the chat by browser, not screen size, using mobile-detect.js 1.4.5 (cdnjs, integrity hash):
+- mobile browsers (phones and tablets, iPads included) get the TxtStevens Text Us widget v1.9.0 at any width;
+- every other browser gets the BDC.AI chat (Dealmatic, dealer 4b0c6291).
+
+If mobile-detect.js can't load, touch screens get Text Us and everything else gets BDC.AI. Install it as one Ride Motive script and turn off "BDC.AI Chat" and "Text Stevens Widget". Rollback: turn this off and turn those two back on. trucks.stevensauto.com uses the same logic inline in each page.
