@@ -97,3 +97,11 @@ Separate script that picks the chat by browser, not screen size, using mobile-de
 - every other browser gets the BDC.AI chat (Dealmatic, dealer 4b0c6291).
 
 If mobile-detect.js can't load, touch screens get Text Us and everything else gets BDC.AI. Install it as one Ride Motive script and turn off "BDC.AI Chat" and "Text Stevens Widget". Rollback: turn this off and turn those two back on. trucks.stevensauto.com uses the same logic inline in each page.
+
+## v1.10.0 (2026-12-11)
+- Google Ads conversion "Text Us widget tap to text (TxtStevens)" (`AW-368600736/NKm6CPPS5ckdEKDN4a8B`, Secondary, count one, $15) on every tap that opens Messages: `pill_sms`, `teaser_sms`, `panel_sms`, `vdp_cta_sms`. Opening the panel or the teaser showing doesn't count.
+- Loads the Google Ads tag `AW-368600736` once (no page view) if the page doesn't already have it. Also pushes `txtstevens_text_us` to dataLayer.
+- Rollback: point pages back at `@v1.9.0` (loader `chat-1.0.0`).
+
+## stevens-chat-loader.js (chat-1.1.0)
+Same as chat-1.0.0, loading widget v1.10.0.

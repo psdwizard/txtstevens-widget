@@ -1,6 +1,6 @@
-/* Stevens chat loader (chat-1.0.0): picks the chat by browser, not screen size.
+/* Stevens chat loader (chat-1.1.0): picks the chat by browser, not screen size.
    mobile-detect.js decides:
-   - mobile browsers (phones and tablets, iPads included) get the TxtStevens "Text Us" widget v1.9.0 at any width;
+   - mobile browsers (phones and tablets, iPads included) get the TxtStevens "Text Us" widget v1.10.0 at any width;
    - every other browser gets the BDC.AI chat (Dealmatic, dealer 4b0c6291).
    If mobile-detect.js can't load, touch screens get Text Us and everything else gets BDC.AI.
    Replaces the separate "BDC.AI Chat" and "Text Stevens Widget" scripts; turn those off when this is on. */
@@ -13,7 +13,7 @@
     document.documentElement.classList.add(mobile ? 'mobile-browser' : 'desktop-browser');
     var s = document.createElement('script');
     if (mobile) {
-      s.src = 'https://cdn.jsdelivr.net/gh/psdwizard/txtstevens-widget@v1.9.0/txtstevens-widget.js';
+      s.src = 'https://cdn.jsdelivr.net/gh/psdwizard/txtstevens-widget@v1.10.0/txtstevens-widget.js';
     } else {
       if (document.getElementById('bdc-ai-chat')) return;
       s.src = 'https://static.dealmatic.com/static/widget/ai/bdcai-agent.min.js';

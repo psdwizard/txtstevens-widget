@@ -1,4 +1,4 @@
-/* TxtStevens SMS chat widget for stevensauto.com, v1.9.0. Self-contained: injects its own styles. */
+/* TxtStevens SMS chat widget for stevensauto.com, v1.10.0. Self-contained: injects its own styles. */
 (function(){
   if(document.getElementById('sa-txt'))return;
   var css=document.createElement('style');
@@ -44,6 +44,30 @@
   function track(action){
     try{(window.dataLayer=window.dataLayer||[]).push({event:'txtstevens_click',txtstevens_action:action});}catch(e){}
   }
+  /* v1.10.0: Google Ads conversion "Text Us widget tap to text (TxtStevens)" (Secondary, count one),
+     sent on every tap that opens Messages. Loads the Stevens Google Ads tag once, without a page view hit. */
+  var ADS_ID='AW-368600736', ADS_SEND_TO='AW-368600736/NKm6CPPS5ckdEKDN4a8B';
+  function adsTag(){
+    try{
+      window.dataLayer=window.dataLayer||[];
+      if(typeof window.gtag!=='function'){window.gtag=function(){window.dataLayer.push(arguments);};window.gtag('js',new Date());}
+      if(window.__saTxtAds)return;
+      window.__saTxtAds=1;
+      if(!document.querySelector('script[src*="gtag/js?id='+ADS_ID+'"]')){
+        var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+ADS_ID;
+        document.head.appendChild(g);
+      }
+      window.gtag('config',ADS_ID,{send_page_view:false});
+    }catch(e){}
+  }
+  function convert(action){
+    try{
+      adsTag();
+      window.gtag('event','conversion',{send_to:ADS_SEND_TO,value:15.0,currency:'USD',transport_type:'beacon'});
+      (window.dataLayer=window.dataLayer||[]).push({event:'txtstevens_text_us',txtstevens_action:action});
+    }catch(e){}
+  }
+  adsTag();
   function store(key,val){
     try{if(val===undefined)return window.sessionStorage.getItem(key);window.sessionStorage.setItem(key,val);}catch(e){}
     return null;
@@ -159,6 +183,7 @@
     store('saTxtUsed','1');
     setClass();
     track(action);
+    convert(action);
     window.location.href=to;
   }
   pill.onclick=function(e){
@@ -168,7 +193,7 @@
     setOpen(!isOpen);
   };
 
-  root.querySelector('.sa-txt-go').onclick=function(){track('panel_sms');};
+  root.querySelector('.sa-txt-go').onclick=function(){track('panel_sms');convert('panel_sms');};
   root.querySelector('.sa-txt-x').onclick=function(){setOpen(false);pill.focus();};
   document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.keyCode===27)&&isOpen){setOpen(false);pill.focus();}});
   document.addEventListener('click',function(e){if(isOpen&&e.target&&!root.contains(e.target))setOpen(false);});
@@ -232,7 +257,7 @@
       }
       if(!a.getAttribute('data-sa-txt')){
         a.setAttribute('data-sa-txt','1');
-        a.addEventListener('click',function(){track('vdp_cta_sms');});
+        a.addEventListener('click',function(){track('vdp_cta_sms');convert('vdp_cta_sms');});
       }
     }
   }
